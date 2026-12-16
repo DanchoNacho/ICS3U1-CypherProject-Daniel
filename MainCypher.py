@@ -9,5 +9,5 @@ def letter_to_hex(letters):
             print((ord(char)))
     return hexadecimal
 
-
+print('test')
 print(letter_to_hex('Can'))
