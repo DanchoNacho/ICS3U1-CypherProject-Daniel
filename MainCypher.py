@@ -3,37 +3,68 @@ import cv2
 #read the image
 img = cv2.imread('TestImage.jpg')
 
-def letter_to_hex(letters):
-    hexadecimal = '' 
-
+def letter_to_hex(text):
+    hexlist = []
+    sliced_text = []
     #for char in the string
-    for char in letters: 
+    
+    interval = 3
+    accumulator = 1
+    text_accumulator = ''
+    
+    if (len(text) + 1) % 3 == 0:
+        text += ' '
+        print('WARNING: (length of text divided by 3 has a remainder): 2 spaces were added to text to make it divisible by 3')
+    elif (len(text) + 2) % 3 == 0:
+        text += '  '
+        print('WARNING: (length of text divided by 3 has a remainder): 2 spaces were added to text to make it divisible by 3')
+    elif (len(text) % 3) == 0:
+        print('NOTE: (length of text mod 3 = 0): text was not modified')
+        
+    print('NOTE: Text = {' + text + '}')
+        
+    
+    
+    for char in text:
+        print(char)
+        if accumulator >= interval:
+            
+            sliced_text.append(text_accumulator)
+            text_accumulator = ''
+            accumulator = 0
+            
+        else:
+            
+            text_accumulator += char
+            accumulator += 1
+    
+        
+    
+    #for char in letters: 
 
         #take the ord of the character and turn it to hex
-        if char.isupper():
-            hexadecimal += (f"{(ord(char)):x}") 
-        elif char.islower():
+        #if char.isupper():
+            #hexlist.append((f"{(ord(char)):x}"))
+       # elif char.islower():
             #the :x turns the string into hexadecimal
-            hexadecimal += (f"{(ord(char)):x}")
-    return hexadecimal
+            #hexlist.append((f"{(ord(char)):x}"))
+    return sliced_text
 
-def encrypt(text, image):
+def encrypt(text, key, image):
 
     pixel_count = 0
-
     text_in_color = []
+    
+    image_height = 640
+    image_width = 480
 
     #Formatting the image 
-    image = cv2.resize(img, (480, 640))
-    height, width = image.shape[:2]
-    print('Formated Image Width: ' + str(width))
-    print('Formated Image Height: ' + str(height))
+    image = cv2.resize(img, (image_width, image_height))
 
     #Calculate ammount of pixels in image
-    for column in range(height):
-        for pixel in range(width):
+    for column in range(image_height):
+        for pixel in range(image_height):
             pixel_count += 1
-
 
     # if the image was divided into sections
     # how many sections would there be if it were divided by
@@ -47,27 +78,10 @@ def encrypt(text, image):
         #add each letters respective color to a list
         text_in_color.append(char_color)
 
-        
-
-
     print(char_interval)
-
     print(str(pixel_count) + " Pixels")
 
-
-    
-    
-    key = 4
-    ac = 0
-
     #example of turning every 4th pixel red
-    for column in range(height):
-        for pixel in range(width):
-                if ac == 4:
-                    img[column, pixel] = [0, 0, 255]
-                    ac = 0
-                else:
-                    ac += 1
 
 def output(image):
     #display the image
@@ -78,4 +92,4 @@ def output(image):
     cv2.waitKey(0)
 
 
-encrypt('Lucas Figuera John Nogueria', img)
+print(letter_to_hex("test"))
