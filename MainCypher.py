@@ -88,41 +88,23 @@ def text_slicer(text):
     
     return sliced_text
 
-def letter_to_hex(text):
-    hexlist = []
-    sliced_text = []
+#Step 6:
+def letters_to_hex(sliced_text):
+    hex_slice = ''
+    hex_list = []
+    
+    for slice in sliced_text:
+        hex_slice = ''
+        for char in slice:
+            hex_slice += (f"{(ord(char)):x}")
+            
+        hex_list.append(hex_slice)
+            
+    print(hex_list)
+
+            
     #for char in the string
-    
-    interval = 3
-    accumulator = 1
-    text_accumulator = ''
-    
-    if (len(text) + 1) % 3 == 0:
-        text += ' '
-        print('WARNING: (length of text divided by 3 has a remainder): 2 spaces were added to text to make it divisible by 3')
-    elif (len(text) + 2) % 3 == 0:
-        text += '  '
-        print('WARNING: (length of text divided by 3 has a remainder): 2 spaces were added to text to make it divisible by 3')
-    elif (len(text) % 3) == 0:
-        print('NOTE: (length of text mod 3 = 0): text was not modified')
-        
-    print('NOTE: Text = {' + text + '}')
-        
-    
-    
-    for char in text:
-        print(char)
-        if accumulator >= interval:
-            
-            sliced_text.append(text_accumulator)
-            text_accumulator = ''
-            accumulator = 0
-            
-        else:
-            
-            text_accumulator += char
-            accumulator += 1
-    
+
         
     
     #for char in letters: 
@@ -132,8 +114,8 @@ def letter_to_hex(text):
             #hexlist.append((f"{(ord(char)):x}"))
        # elif char.islower():
             #the :x turns the string into hexadecimal
-            #hexlist.append((f"{(ord(char)):x}"))
-    return sliced_text
+            #hexlist.append((f"{(ord(char)):x}")
+
 
 def image_encrypt(text, key, image):
 
@@ -178,3 +160,6 @@ def output(image):
 
 def main():
     pass
+
+
+letters_to_hex(['abc', '   '])
