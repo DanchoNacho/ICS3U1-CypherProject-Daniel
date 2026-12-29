@@ -37,8 +37,12 @@ import cv2
 #Step 1 - 2:
 def initialize(): 
     #read the image
-    img = cv2.imread('TestImage.jpg')
-
+    try:
+        img = cv2.imread('TestImage.jpg')
+    except: 
+        print("ERROR: Failed to read the input image!")
+    else:
+        print("NOTE: Input image was read successfully!")
 #Step 3:
 def text_prompt():
     
@@ -75,24 +79,13 @@ def text_checker(text):
 
 #Step 5:
 def text_slicer(text):
-    accumulator = 0
-    interval = 3
-    text_accumulator = ''
     sliced_text = []
+    ac = 0
     
-    for char in text:
-        print(char)
-        if accumulator >= interval:
-                
-            sliced_text.append(text_accumulator)
-            text_accumulator = ''
-            accumulator = 0
-                
-        else:
-                
-            text_accumulator += char
-            accumulator += 1
-            
+    for i in range(len(text) // 3):
+        ac += 3
+        sliced_text.append(text[ac - 3: ac])
+    
     return sliced_text
 
 def letter_to_hex(text):
@@ -142,7 +135,7 @@ def letter_to_hex(text):
             #hexlist.append((f"{(ord(char)):x}"))
     return sliced_text
 
-def encrypt(text, key, image):
+def image_encrypt(text, key, image):
 
     pixel_count = 0
     text_in_color = []
@@ -183,5 +176,5 @@ def output(image):
     cv2.imshow("image window", image)
     cv2.waitKey(0)
 
-
-print(text_slicer("test  "))
+def main():
+    pass
